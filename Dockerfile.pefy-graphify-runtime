@@ -4,8 +4,9 @@ ENV PYTHONUNBUFFERED=1 GRAPHIFY_VERSION=$GRAPHIFY_VERSION PORT=8080
 RUN python -m pip install --no-cache-dir --upgrade pip \
  && python -m pip install --no-cache-dir "graphifyy==${GRAPHIFY_VERSION}" \
  && graphify --help >/dev/null
-RUN mkdir -p /opt/pefy
+RUN mkdir -p /opt/pefy && groupadd -g 10001 pefy && useradd -u 10001 -g 10001 -m pefy
 COPY pefy/runtime/graphify_health_server.py /opt/pefy/graphify_health_server.py
 COPY pefy/runtime/fixture.py /opt/pefy/fixture.py
+USER 10001:10001
 EXPOSE 8080
 CMD ["python","/opt/pefy/graphify_health_server.py"]
